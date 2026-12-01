@@ -80,7 +80,8 @@ ol.bibliography > li {
 .pub-links { font-variant: small-caps; letter-spacing: 0.03em; }
 .pub-links a { margin-right: 0.5em; }
 .pub-note { color: var(--muted); font-style: italic; }
-details.bibtex { display: inline; }
+details.bibtex { display: inline-block; vertical-align: top; margin-right: 0.5em; max-width: 100%; }
+details.bibtex p { font-size: 1.1rem; line-height: 1.5rem; width: 100%; }
 details.bibtex summary {
     display: inline;
     cursor: pointer;

@@ -38,7 +38,7 @@ My research interest lies in **meta-learning**: learning how to learn rather tha
 
 Coming from computer science, my fascination with indirect learning naturally led me to representation learning and generative models, particularly vision transformers and large language models, where the abundance of data often masks fundamental limitations. After moving into materials science, however, I was confronted with a very different reality: datasets are typically small, heterogeneous, noisy, and expensive to obtain. This motivated me to investigate the limits of conventional representation learning.
 
-I explored ways to improve sample efficiency by incorporating stronger inductive biases through symmetry, invariance, equivariance, geometric priors and latent space regularizations. While these approaches certainly help, they ultimately felt like incremental improvements rather than a fundamental solution. This led me to question not only our model architectures, but also [the learning paradigm itself](#discovery).
+I explored ways to improve sample efficiency by incorporating stronger inductive biases through symmetry, invariance, equivariance, geometric priors and latent space regularizations.{% citenote bajpai2026vibann %} While these approaches certainly help, they ultimately felt like incremental improvements rather than a fundamental solution. This led me to question not only our model architectures, but also [the learning paradigm itself](#discovery).
 
 ## Systems that do science {#discovery}
 
