@@ -21,7 +21,7 @@ math: false
 <a href="#discovery">Systems that do science</a> ·
 <a href="#compression">Intelligence as compression</a> ·
 <a href="#teaching">Teaching</a> ·
-<a href="#quotes">Quotes</a> ·
+<a href="#design-art">Design and art</a> ·
 <a href="#elsewhere">Outside research</a> ·
 <a href="/publications/">Publications</a> ·
 <a href="/contact/">Contact</a> ·
@@ -58,18 +58,9 @@ Ultimately, I hope to contribute to a future in which scientific discovery becom
 
 I am a lecturer at the [Heinrich-Heine-University](https://www.studierendenakademie.hhu.de/studium-universale), holding a seminar on the foundations of LLMs, Agents, and their applications in research and industry twice each semester.{% marginnote %}Part of the *Studium Universale* programme at HHU.{% endmarginnote %}
 
-## Quotes {#quotes}
+## Design and art {#design-art}
 
-A few quotes I can connect with and want to share.
-
-<p class="dense">
-“We are what we repeatedly do. Excellence, then, is not an act, but a habit.” <span class="date">Will Durant</span> ·
-“Stay hungry, stay foolish.” <span class="date">Steve Jobs</span> ·
-“It always seems impossible until it's done.” <span class="date">Nelson Mandela</span> ·
-“Not everything that is faced can be changed, but nothing can be changed until it is faced.” <span class="date">James Baldwin</span> ·
-“The best way to predict the future is to invent it.” <span class="date">Alan Kay</span> ·
-“The right question is usually more important than the right answer.” <span class="date">Plato</span>
-</p>
+I am drawn to abstract art, digital and computer art, and art made by programming, and to the visualization of data and concepts: the craft of making something complex visible at a glance. This is why I admire [Edward Tufte](https://www.edwardtufte.com/) so much. He is one of the pioneers of information design{% citenote tufte2001visual %}, and the style of this page is inspired by his books and handouts.{% marginnote %}The layout uses [tufte-css](https://edwardtufte.github.io/tufte-css/): wide margins for notes and figures instead of footnotes, and the ET Book typeface.{% endmarginnote %}
 
 ## Outside research {#elsewhere}
 
