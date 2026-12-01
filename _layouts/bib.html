@@ -1,0 +1,20 @@
+{%- comment -%}
+  Template for one entry on the Publications page (used by jekyll-scholar).
+  `entry` holds the BibTeX fields, `reference` the formatted citation.
+{%- endcomment -%}
+{%- assign me = site.bib_author_highlight -%}
+{%- assign bold_me = '<b>' | append: me | append: '</b>' -%}
+{%- if entry.thumbnail -%}<label for="th-{{ entry.key }}" class="margin-toggle">&#8853;</label><input type="checkbox" id="th-{{ entry.key }}" class="margin-toggle"/><span class="marginnote"><img src="{{ entry.thumbnail | relative_url }}" alt=""></span>{%- endif -%}
+{{ reference | replace: me, bold_me }}
+{%- if entry.note %} <span class="pub-note">{{ entry.note }}.</span>{% endif %}
+<br><span class="pub-links">
+{%- if entry.pdf %}<a href="{{ entry.pdf | relative_url }}">pdf</a>{% endif -%}
+{%- if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arxiv</a>{% endif -%}
+{%- if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">doi</a>{% endif -%}
+{%- if entry.code %}<a href="{{ entry.code }}">code</a>{% endif -%}
+{%- if entry.project %}<a href="{{ entry.project | relative_url }}">project</a>{% endif -%}
+{%- if entry.slides %}<a href="{{ entry.slides | relative_url }}">slides</a>{% endif -%}
+{%- if entry.video %}<a href="{{ entry.video }}">video</a>{% endif -%}
+</span>
+{%- if entry.abstract %} <details class="bibtex"><summary>abstract</summary><p>{{ entry.abstract }}</p></details>{% endif %}
+<details class="bibtex"><summary>bib</summary><pre>{{ entry.bibtex | xml_escape }}</pre></details>

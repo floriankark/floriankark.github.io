@@ -1,0 +1,12 @@
+<nav class="topnav">
+{%- for item in site.nav -%}
+  {%- assign target = item.url | relative_url -%}
+  {%- assign here = page.url | relative_url -%}
+  {%- unless forloop.first %}<span class="sep">·</span>{% endunless -%}
+  {%- if target == here -%}
+    <span class="current">{{ item.title }}</span>
+  {%- else -%}
+    <a href="{{ target }}">{{ item.title }}</a>
+  {%- endif -%}
+{%- endfor -%}
+</nav>
