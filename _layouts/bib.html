@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign me = site.bib_author_highlight -%}
 {%- assign bold_me = '<b>' | append: me | append: '</b>' -%}
-{%- if entry.thumbnail -%}<label for="th-{{ entry.key }}" class="margin-toggle">&#8853;</label><input type="checkbox" id="th-{{ entry.key }}" class="margin-toggle"/><span class="marginnote"><img src="{{ entry.thumbnail | relative_url }}" alt=""></span>{%- endif -%}
+{%- if entry.thumbnail -%}<label for="th-{{ entry.key }}" class="margin-toggle">&#8853;</label><input type="checkbox" id="th-{{ entry.key }}" class="margin-toggle"/><span class="marginnote">{% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">{% endif %}<img class="pub-thumb" src="{{ entry.thumbnail | relative_url }}" alt="{{ entry.thumbnail_caption | default: entry.title | strip_html | escape }}">{% if entry.doi %}</a>{% endif %}{% if entry.thumbnail_caption %}<br>{{ entry.thumbnail_caption }}{% endif %}</span>{%- endif -%}
 {{ reference | replace: me, bold_me }}
 {%- if entry.note %} <span class="pub-note">{{ entry.note }}.</span>{% endif %}
 <br><span class="pub-links">

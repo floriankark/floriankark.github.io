@@ -142,5 +142,5 @@ footer.site-footer p {
 @media (max-width: 760px) { .table-wrapper { width: 100%; } }
 
 /* Publication thumbnails: keep them small */
-ol.bibliography .marginnote img { max-width: 60%; }
+ol.bibliography .marginnote img.pub-thumb { max-width: 100%; background: #fff; padding: 0.3rem; box-sizing: border-box; }
 p.math { overflow-x: auto; }

@@ -54,7 +54,7 @@ scholar:
   replace_strings: true
   join_strings: true
   # fields used only for links on the Publications page; hidden from the "bib" box
-  bibtex_skip_fields: [thumbnail, pdf, code, project, slides, video, keywords, abstract, arxiv, month_numeric]
+  bibtex_skip_fields: [thumbnail, thumbnail_caption, pdf, code, project, slides, video, keywords, abstract, arxiv, month_numeric]
 
 exclude:
   - README.md
