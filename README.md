@@ -7,7 +7,8 @@ is just three small words.
 
 Built with [Jekyll](https://jekyllrb.com) and
 [tufte-css](https://github.com/edwardtufte/tufte-css) (MIT, see
-`assets/css/TUFTE-CSS-LICENSE`), deployed by GitHub Actions.
+`assets/css/TUFTE-CSS-LICENSE`) and styled after Tufte's *Beautiful Evidence*;
+the fallback sans, Cabin, is under the SIL OFL (`assets/css/cabin/OFL.txt`), deployed by GitHub Actions.
 
 ## Put it online (once)
 
@@ -45,7 +46,7 @@ docker run --rm -it -p 4000:4000 -v "$PWD":/srv -w /srv ruby:3.3 \
 | `publications.md` | intro text; the list itself comes from `_bibliography/papers.bib` |
 | `contact.md` | contact page |
 | `assets/img/` | your images |
-| `assets/css/site.css` | link colour, spacing and other tweaks on top of `tufte.css` |
+| `assets/css/site.css` | the *Beautiful Evidence* look (typefaces, Okabe–Ito colours, spacing) on top of `tufte.css` |
 | `_plugins/tufte.rb` | the sidenote / figure tags |
 | `_layouts/bib.html` | how one publication entry looks |
 | `WRITING.md` | **syntax cheat sheet**, keep it open while writing |

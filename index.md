@@ -15,7 +15,7 @@ math: false
 {% newthought %}I am a Master's student{% endnewthought %} at the [Heinrich-Heine-Universität Düsseldorf](https://www.hhu.de/) and the [MPI for Sustainable Materials](https://www.mpie.de/), working on [meta-learning](#meta-learning), [learning from scarce data](#scarce-data) and [systems that do science](#discovery). I also [teach](#teaching) a seminar on LLMs and agents. Hey, feel free to [connect](/contact/) if you're interested in collaborative research!{% sidenote %}Everything highlighted on this page is a link: click any phrase to jump. Finished work goes on the [publications](/publications/) page; how to reach me is on the [contact](/contact/) page.{% endsidenote %}
 
 <p class="dense">
-<b>Contents:</b>
+<span class="caps">Contents</span>
 <a href="#meta-learning">Learning how to learn</a> ·
 <a href="#scarce-data">When data is scarce</a> ·
 <a href="#discovery">Systems that do science</a> ·

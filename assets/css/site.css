@@ -1,71 +1,224 @@
 /* ------------------------------------------------------------------
-   site.css — small additions on top of tufte.css.
-   Change the accent colour here; everything else is plain Tufte.
+   site.css — the "Beautiful Evidence" look, on top of tufte.css.
+
+   Typefaces (as in Tufte's books):
+     Bembo     → body text and chapter heads     (ET Book, Tufte's own Bembo cut)
+     Gill Sans → running heads, title, epigraphs, sidenotes, captions,
+                 tables and section heads         (system Gill Sans on macOS/iOS
+                 and Windows with Office; otherwise the self-hosted Cabin,
+                 an open Gill/Johnston-style humanist sans)
+
+   Colours: strictly the Okabe–Ito palette.
    ------------------------------------------------------------------ */
 
 :root {
-    --accent: #8a1c1c;          /* link colour: deep Tufte red */
-    --muted: #6b6b6b;
-    --rule: #d8d6cc;
-}
-@media (prefers-color-scheme: dark) {
-    :root { --accent: #e3a08f; --muted: #9a9a9a; --rule: #3a3a3a; }
+    /* Okabe–Ito */
+    --black:          #000000;
+    --orange:         #E69F00;
+    --sky-blue:       #56B4E9;
+    --bluish-green:   #009E73;
+    --yellow:         #F0E442;
+    --blue:           #0072B2;
+    --vermilion:      #D55E00;
+    --reddish-purple: #CC79A7;
+
+    /* roles */
+    --paper: #ffffff;
+    --ink:   var(--black);       /* main text */
+    --caps:  var(--vermilion);   /* running heads and letterspaced caps */
+    --link:  var(--blue);        /* links */
+
+    --serif: et-book, "Bembo Book MT Pro", Bembo, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans:  "Gill Sans", "Gill Sans MT", "Gill Sans Nova", Cabin, Calibri, sans-serif;
+    --mono:  JuliaMono, Consolas, "Liberation Mono", Menlo, monospace;
+
+    color-scheme: light;         /* Tufte's books are printed on white paper: no dark mode */
 }
 
-/* ---------- top row: three quiet links, no bar ------------------- */
+/* Cabin (SIL OFL 1.1, see cabin/OFL.txt): used only where Gill Sans is not installed */
+@font-face {
+    font-family: Cabin; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("cabin/cabin-latin-400-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: Cabin; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("cabin/cabin-latin-ext-400-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: Cabin; font-style: italic; font-weight: 400; font-display: swap;
+    src: url("cabin/cabin-latin-400-italic.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: Cabin; font-style: italic; font-weight: 400; font-display: swap;
+    src: url("cabin/cabin-latin-ext-400-italic.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- paper and ink (overrides tufte.css, incl. its dark mode) */
+body,
+html body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+}
+
+/* ---------- letterspaced caps: one recipe, used everywhere --------- */
+.caps,
+nav.topnav,
+h1,
+div.epigraph > blockquote,
+footer.site-footer p {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--caps);
+}
+
+/* ---------- running head: three quiet words, no bar -------------- */
 nav.topnav {
-    padding-top: 2.2rem;
-    font-variant: small-caps;
-    letter-spacing: 0.06em;
-    font-size: 1.25rem;
+    padding-top: 2.4rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
 }
 nav.topnav a:link,
-nav.topnav a:visited { color: inherit; text-decoration: none; }
-nav.topnav a:hover { color: var(--accent); }
-nav.topnav .current { color: var(--muted); }
-nav.topnav .sep { color: var(--muted); padding: 0 0.6em; }
+nav.topnav a:visited { color: var(--caps); text-decoration: none; }
+nav.topnav a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+nav.topnav .current { color: var(--ink); }
+nav.topnav .sep { padding: 0 0.7em; }
 
 article { padding-top: 1rem; }
-h1 { margin-top: 1.6rem; }
 
-/* ---------- links: the main way to navigate ---------------------- */
+/* ---------- title: Beautiful Evidence title page (sans, upright, caps) */
+h1 {
+    margin-top: 2.6rem;
+    margin-bottom: 1.2rem;
+    font-size: 2.4rem;
+    line-height: 1.15;
+    letter-spacing: 0.14em;
+}
+p.subtitle {
+    font-size: 1.6rem;
+    line-height: 1.35;
+    width: 55%;
+}
+
+/* ---------- headings: chapter = Bembo italic, section = Gill Sans italic */
+h2 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 2.2rem;
+    margin-top: 2.4rem;
+    margin-bottom: 1rem;
+}
+h3 {
+    font-family: var(--sans);
+    font-style: italic;
+    font-size: 1.55rem;
+    margin-top: 1.8rem;
+    margin-bottom: 0.6rem;
+}
+
+/* ---------- body text: 10/14, ragged right, indented paragraphs ---- */
+p, dl, ol, ul { line-height: 2rem; }
+section { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+section > p { margin-top: 1.4rem; margin-bottom: 0; }
+/* As in the books: paragraphs that follow a paragraph are indented, with no gap */
+section > p + p:not(.dense):not(.math) {
+    margin-top: 0;
+    text-indent: 1.5em;
+}
+/* Pages with short, list-like paragraphs can opt out (front matter: indent: false) */
+article.no-indent section > p + p:not(.dense):not(.math) {
+    margin-top: 1rem;
+    text-indent: 0;
+}
+/* text-indent is inherited: keep it off the notes and the inline-block note numbers */
+section p * { text-indent: 0; }
+
+/* New thought: small caps, letterspaced */
+span.newthought {
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+    font-size: 1.15em;
+    color: var(--caps);
+}
+
+/* ---------- links --------------------------------------------------- */
+a:link,
+a:visited,
 article a:link,
 article a:visited {
-    color: var(--accent);
-    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: var(--link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
 }
-article a:hover { text-decoration-color: var(--accent); }
+article a:hover { text-decoration-thickness: 2px; }
 
-/* ---------- a little denser than stock Tufte --------------------- */
-p, dl, ol, ul { line-height: 1.85rem; }
-section > p { margin-top: 1.1rem; margin-bottom: 1.1rem; }
-section { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-h2 { margin-top: 1.6rem; margin-bottom: 0.9rem; }
-h3 { margin-top: 1.4rem; margin-bottom: 0.6rem; }
-.sidenote, .marginnote { line-height: 1.35; }
+/* ---------- margin: sidenotes, margin notes, captions in Gill Sans 8/10 */
+.sidenote,
+.marginnote,
+figcaption,
+.sidenote-number:after,
+.sidenote:before {
+    font-family: var(--sans);
+}
+.sidenote,
+.marginnote,
+figcaption {
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+.sidenote-number:after { font-size: 0.95rem; }
+.sidenote:before { font-size: 0.95rem; }
+.sidenote.cite { font-size: 1.05rem; }
+img.marginfig { margin-bottom: 0.3rem; }
 
-/* Dense, Schmidhuber-style run of links (e.g. a contents line). */
+/* ---------- epigraphs: Gill Sans caps, as in Beautiful Evidence ---- */
+div.epigraph { margin: 3.5rem 0; }
+div.epigraph > blockquote { margin: 0; }
+div.epigraph > blockquote > p {
+    font-style: normal;
+    font-size: 1.15rem;
+    line-height: 1.9rem;
+    width: 50%;
+    margin-right: 0;
+}
+div.epigraph > blockquote > footer {
+    font-size: 1rem;
+    text-align: left;
+    width: 50%;
+    margin-top: 0.6rem;
+}
+
+/* Dense, Schmidhuber-style run of links (e.g. the contents line) */
 p.dense {
     font-size: 1.2rem;
-    line-height: 1.7rem;
+    line-height: 1.8rem;
 }
 p.dense a { white-space: nowrap; }
+p.dense .caps { font-size: 0.95rem; margin-right: 0.4em; }
 
 /* Date tags for idea-log entries: <span class="date">Nov 2026</span> */
 .date {
-    font-variant: small-caps;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    margin-right: 0.35em;
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8em;
+    color: var(--caps);
+    margin-right: 0.4em;
 }
 
-/* Margin figures */
-img.marginfig { margin-bottom: 0.3rem; }
+/* ---------- code --------------------------------------------------- */
+code, pre > code { font-family: var(--mono); }
 
-/* Citation sidenotes are slightly smaller */
-.sidenote.cite { font-size: 1rem; }
-
-/* ---------- publications ----------------------------------------- */
+/* ---------- publications ------------------------------------------ */
 ol.bibliography {
     list-style: none;
     padding-left: 0;
@@ -73,20 +226,25 @@ ol.bibliography {
 }
 ol.bibliography > li {
     padding-left: 0;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.4rem;
     font-size: 1.25rem;
-    line-height: 1.65rem;
+    line-height: 1.7rem;
 }
-.pub-links { font-variant: small-caps; letter-spacing: 0.03em; }
-.pub-links a { margin-right: 0.5em; }
-.pub-note { color: var(--muted); font-style: italic; }
-details.bibtex { display: inline-block; vertical-align: top; margin-right: 0.5em; max-width: 100%; }
+.pub-links,
+details.bibtex summary {
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85rem;
+}
+.pub-links a { margin-right: 0.7em; }
+.pub-note { font-style: italic; }
+details.bibtex { display: inline-block; vertical-align: top; margin-right: 0.7em; max-width: 100%; }
 details.bibtex p { font-size: 1.1rem; line-height: 1.5rem; width: 100%; }
 details.bibtex summary {
     display: inline;
     cursor: pointer;
-    color: var(--accent);
-    font-variant: small-caps;
+    color: var(--link);
     list-style: none;
 }
 details.bibtex summary::-webkit-details-marker { display: none; }
@@ -98,49 +256,50 @@ details.bibtex pre {
     width: 100%;
     overflow-x: auto;
 }
+ol.bibliography .marginnote img.pub-thumb { max-width: 100%; }
+h2 + ol.bibliography { margin-top: 0.6rem; }
 
-/* ---------- footer ------------------------------------------------ */
+/* ---------- footer: a running foot -------------------------------- */
 footer.site-footer {
     margin-top: 3rem;
-    border-top: 1px solid var(--rule);
+    border-top: 0.75px solid var(--ink);
     width: 55%;
 }
 footer.site-footer p {
-    font-size: 1.05rem;
-    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.4rem;
     width: 100%;
+    margin-top: 0.8rem;
 }
+footer.site-footer a:link,
+footer.site-footer a:visited { color: var(--link); }
 
-/* ---------- small screens ---------------------------------------- */
-@media (max-width: 760px) {
-    nav.topnav { padding-top: 1.2rem; }
-    ol.bibliography, footer.site-footer { width: 100%; }
-    p.dense a { white-space: normal; }
-}
-
-/* ---------- tables: booktabs style, same serif as the text -------- */
+/* ---------- tables: booktabs, Gill Sans --------------------------- */
 .table-wrapper { width: 55%; overflow-x: auto; }
 .table-wrapper table,
 .table-wrapper th,
-.table-wrapper td {
-    font-family: et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
-}
+.table-wrapper td { font-family: var(--sans); }
 .table-wrapper table {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     border-collapse: collapse;
-    border-top: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
     margin: 0.6rem 0 1.4rem;
 }
 .table-wrapper th {
     font-weight: 400;
-    font-style: italic;
     text-align: left;
-    border-bottom: 0.75px solid currentColor;
+    border-bottom: 0.75px solid var(--ink);
 }
 .table-wrapper th, .table-wrapper td { padding: 0.25rem 1.2rem 0.25rem 0; }
-@media (max-width: 760px) { .table-wrapper { width: 100%; } }
 
-/* Publication thumbnails: keep them small */
-ol.bibliography .marginnote img.pub-thumb { max-width: 100%; background: #fff; padding: 0.3rem; box-sizing: border-box; }
 p.math { overflow-x: auto; }
+
+/* ---------- small screens ----------------------------------------- */
+@media (max-width: 760px) {
+    nav.topnav { padding-top: 1.4rem; }
+    h1 { font-size: 1.9rem; }
+    p.subtitle, ol.bibliography, footer.site-footer, .table-wrapper,
+    div.epigraph > blockquote > p, div.epigraph > blockquote > footer { width: 100%; }
+    p.dense a { white-space: normal; }
+}

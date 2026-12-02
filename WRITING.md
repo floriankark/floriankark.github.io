@@ -100,3 +100,17 @@ Edit `_bibliography/papers.bib`. Extra fields become links:
 
 Add it to `nav:` in `_config.yml`, and create the page with matching
 `permalink:`. (You said you only want three, so it's set up that way.)
+
+## Look and colours (Beautiful Evidence)
+
+- **Typefaces:** body text and chapter heads (`##`) in ET Book (Tufte's
+  Bembo); running head, page title, epigraphs, sidenotes, captions, tables and
+  `###` heads in Gill Sans. Where Gill Sans isn't installed, the self-hosted
+  Cabin (SIL OFL, `assets/css/cabin/`) stands in.
+- **Colours** (Okabe–Ito only, set in `assets/css/site.css`): paper `#ffffff`,
+  text `#000000`, running heads and letterspaced caps vermilion `#D55E00`,
+  links blue `#0072B2`. No dark mode, as in the printed books.
+- **Letterspaced caps** for any short label: `<span class="caps">Contents</span>`.
+- **Paragraphs** after the first are indented, with no gap, as in the books.
+  A page of short, list-like lines can turn that off with `indent: false` in its
+  front matter (Contact does).

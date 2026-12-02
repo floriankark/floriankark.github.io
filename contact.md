@@ -2,6 +2,7 @@
 layout: default
 title: Contact
 permalink: /contact/
+indent: false   # short separate lines here, so no book-style paragraph indents
 ---
 
 {% marginfigure /assets/img/prof_pic.jpg %}Florian Kark.{% endmarginfigure %}
