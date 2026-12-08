@@ -64,4 +64,4 @@ I am drawn to abstract art, digital and computer art, and art made by programmin
 
 ## Outside research {#elsewhere}
 
-In my spare time, I enjoy doing sports (mostly weights and running), traveling and exploring new places and activities, and the best food spots in Düsseldorf.
+In my spare time, I enjoy doing sports (mostly weights and running), traveling and exploring new places and activities, and the best food spots in Düsseldorf. I have also started tracking my reading on [Goodreads](https://www.goodreads.com/user/show/207032289-florian-kark).
