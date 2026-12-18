@@ -114,3 +114,18 @@ Add it to `nav:` in `_config.yml`, and create the page with matching
 - **Paragraphs** after the first are indented, with no gap, as in the books.
   A page of short, list-like lines can turn that off with `indent: false` in its
   front matter (Contact does).
+
+## Posts
+
+Add a file `_posts/YYYY-MM-DD-slug.md` with just a title in the front matter:
+
+```markdown
+---
+title: My post
+---
+
+Text, with sidenotes, citations and figures as on any other page.
+```
+
+It appears at `/posts/YYYY/slug/`, with its date under the title, and on the
+Posts page (newest first).

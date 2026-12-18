@@ -11,12 +11,14 @@ baseurl: ""                          # leave empty for username.github.io
 # Publications page). Use the "Last, F." form that APA style prints.
 bib_author_highlight: "Kark, F."
 
-# The three pages in the top row, in order.
+# The pages in the top row, in order.
 nav:
   - title: Home
     url: /
   - title: Publications
     url: /publications/
+  - title: Posts
+    url: /posts/
   - title: Contact
     url: /contact/
 
@@ -55,6 +57,15 @@ scholar:
   join_strings: true
   # fields used only for links on the Publications page; hidden from the "bib" box
   bibtex_skip_fields: [thumbnail, thumbnail_caption, pdf, code, project, slides, video, keywords, abstract, arxiv, month_numeric]
+
+# Posts: _posts/YYYY-MM-DD-slug.md, served at /posts/YYYY/slug/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: default
+      permalink: /posts/:year/:title/
 
 exclude:
   - README.md

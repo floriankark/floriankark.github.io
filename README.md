@@ -45,6 +45,7 @@ docker run --rm -it -p 4000:4000 -v "$PWD":/srv -w /srv ruby:3.3 \
 | `_examples/home-demo.md` | the original demo Home page with every Tufte element (idea log, figures, table, maths, reading list, talks); not published, copy from it |
 | `publications.md` | intro text; the list itself comes from `_bibliography/papers.bib` |
 | `contact.md` | contact page |
+| `_posts/` | posts, one file each named `YYYY-MM-DD-slug.md`; listed on `posts.md` |
 | `assets/img/` | your images |
 | `assets/css/site.css` | the *Beautiful Evidence* look (typefaces, Okabe–Ito colours, spacing) on top of `tufte.css` |
 | `_plugins/tufte.rb` | the sidenote / figure tags |

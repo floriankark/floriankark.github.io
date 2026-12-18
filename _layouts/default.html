@@ -29,7 +29,7 @@
   {% include nav.html %}
   <article{% if page.indent == false %} class="no-indent"{% endif %}>
     <h1 id="top">{{ page.heading | default: page.title }}</h1>
-    {% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
+    {% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% elsif page.collection == "posts" %}<p class="subtitle">{{ page.date | date: "%-d %B %Y" }}</p>{% endif %}
     {{ content | sectionize }}
     <footer class="site-footer">
       <p>{{ site.author }} · last updated {{ site.time | date: "%-d %B %Y" }} · <a href="#top">back to top</a></p>
