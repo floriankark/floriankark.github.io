@@ -291,7 +291,8 @@ footer.site-footer a:visited { color: var(--link); }
     text-align: left;
     border-bottom: 0.75px solid var(--ink);
 }
-.table-wrapper th, .table-wrapper td { padding: 0.25rem 1.2rem 0.25rem 0; }
+.table-wrapper th, .table-wrapper td { padding: 0.25rem 1.2rem 0.25rem 0; vertical-align: top; line-height: 1.35; }
+.table-wrapper td:first-child { white-space: nowrap; }
 
 p.math { overflow-x: auto; }
 
